@@ -1,3 +1,20 @@
+# Chat Agent
+
+A React + Tailwind landing page served by a small Node.js server.
+
+## Run the website
+
+```bash
+npm install
+npm run start:prod   # builds the React app, then starts the Node server
+```
+
+Open [http://localhost:3001](http://localhost:3001). Set `PORT` to use another port.
+
+- `npm run serve` starts the Node server (`server/index.js`) against an existing `build/` folder.
+- `GET /api/health` returns `{ "status": "ok" }`.
+- During development, run `npm run serve` and `npm start` side by side; the React dev server proxies `/api` calls to port 3001.
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

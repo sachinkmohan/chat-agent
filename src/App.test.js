@@ -1,8 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+beforeEach(() => {
+  global.fetch = jest.fn(() =>
+    Promise.resolve({ ok: true, json: () => Promise.resolve({ status: 'ok' }) })
+  );
+});
+
+test('renders the landing page headline', async () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText(/your ai chat agent/i)).toBeInTheDocument();
+  expect(await screen.findByText(/server online/i)).toBeInTheDocument();
 });
